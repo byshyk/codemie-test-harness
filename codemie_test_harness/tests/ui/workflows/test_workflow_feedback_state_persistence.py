@@ -92,6 +92,7 @@ def test_workflow_chat_like_dislike_feedback_state_visible_and_persists_after_re
     test_message = get_simple_test_message()
     chat_page.send_message(test_message.content)
     chat_page.wait_for_assistant_response()
+    page.wait_for_timeout(500)  # let the post-run history refresh finish before liking
 
     chat_page.should_have_like_button_inactive()
     chat_page.click_assistant_message_like()
